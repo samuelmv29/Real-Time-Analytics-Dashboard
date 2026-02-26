@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - API_TOKEN=dev-token-123
+      - EVENT_INTERVAL_MS=100
+      - BROADCAST_INTERVAL_MS=250
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
